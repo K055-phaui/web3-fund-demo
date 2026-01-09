@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>募資平台</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Noto Sans TC", "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #e0d7ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #4a4a4a;
+    }
+
+    .container {
+      width: 380px;
+      background: #ffffffcc;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      margin: 10px 0;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 999px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff8fab, #b28dff);
+      color: #fff;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    button:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 16px rgba(255, 143, 171, 0.4);
+    }
+
+    button.secondary {
+      background: linear-gradient(135deg, #6ee7e7, #5fa4ff);
+    }
+
+    p {
+      font-size: 14px;
+      margin-top: 10px;
+      word-break: break-all;
+    }
+
+    #donateStatus {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #ff6b9c;
+    }
+
+    .value {
+      font-size: 20px;
+      font-weight: bold;
+      color: #7b61ff;
+    }
+
+    footer {
+      margin-top: 10px;
+      font-size: 12px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>💖 區塊鏈募資平台</h1>
+
+    <!-- 錢包 -->
+    <div class="card">
+      <button id="connectBtn">👛 連接錢包</button>
+      <p id="walletAddress">錢包狀態：尚未連接</p>
+    </div>
+
+    <!-- 捐款 -->
+    <div class="card">
+      <h3>🎁 我要捐款!!!</h3>
+      <button id="donateBtn" class="secondary">
+        捐款 0.0001 ETH
+      </button>
+      <p id="donateStatus"></p>
+    </div>
+
+    <!-- 募資 -->
+    <div class="card">
+      <h3>🌱 募資進度</h3>
+      <button id="loadDataBtn">更新募資金額</button>
+      <p id="totalAmount">
+        目前募得：<span class="value">0 ETH</span>
+      </p>
+    </div>
+
+    <footer>
+      Thank you for your supportヽ(*´∀`)ﾉ
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.8.1/dist/ethers.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
